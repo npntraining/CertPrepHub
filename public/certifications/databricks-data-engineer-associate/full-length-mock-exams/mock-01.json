@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "databricks-mock-01",
+  "courseId": "databricks-data-engineer",
+  "moduleIds": [
+    "databricks-data-engineer-mod-domain-databricks-intelligence-platform",
+    "databricks-data-engineer-mod-domain-databricks-ingestion"
+  ],
+  "slug": "lakehouse-full-mock-exam-01",
+  "title": "Lakehouse Data Engineer - Full Mock Exam 01",
+  "description": "Timed multi-module certification simulation with negative marking, randomized questions, and post-submission analytics.",
+  "type": "mock",
+  "difficulty": "intermediate",
+  "durationMinutes": 45,
+  "passingPercentage": 70,
+  "maxAttempts": 3,
+  "isTimed": true,
+  "isFree": false,
+  "requiresEnrollment": true,
+  "shuffleQuestions": true,
+  "shuffleOptions": true,
+  "allowResume": true,
+  "allowReview": true,
+  "feedbackMode": "afterSubmission",
+  "lockAnswerOnInstantFeedback": true,
+  "negativeMarkingEnabled": true,
+  "isRequiredForCompletion": true,
+  "status": "published",
+  "instructions": [
+    "This is a timed mock examination covering core Databricks Data Engineer domains.",
+    "You have a maximum of 3 attempts for this mock examination.",
+    "Negative marking applies to incorrect responses as configured per question.",
+    "Answers and explanations are released only after final submission."
+  ],
+  "questions": [
+    {
+      "id": "de-m1-q01",
+      "type": "single_choice",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-intelligence-platform",
+      "topic": "Medallion Architecture",
+      "difficulty": "beginner",
+      "question": "Which table layer in a lakehouse pipeline enforces deduplication, type casting, and referential cleansing before analytics aggregation?",
+      "options": [
+        { "id": "a", "text": "Silver Layer" },
+        { "id": "b", "text": "Landing Zone" },
+        { "id": "c", "text": "Bronze Layer" },
+        { "id": "d", "text": "Archive Bucket" }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "The Silver layer transforms and conforms raw Bronze data into validated, deduplicated datasets ready for downstream joins and Gold aggregates.",
+      "marks": 2,
+      "negativeMarks": 0.5,
+      "tags": ["medallion"]
+    },
+    {
+      "id": "de-m1-q02",
+      "type": "code_mcq",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-ingestion",
+      "topic": "Window Functions",
+      "difficulty": "intermediate",
+      "question": "Analyze this SQL query designed to retain only the latest event per `user_id`:\n\n```sql\nSELECT user_id, event_ts, payload\nFROM (\n  SELECT *,\n         ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY event_ts DESC) AS rn\n  FROM silver_events\n)\nWHERE rn = 1;\n```\n\nWhy is `ROW_NUMBER()` used here instead of `RANK()` when ties could exist on `event_ts`?",
+      "options": [
+        { "id": "a", "text": "ROW_NUMBER() guarantees at most one row per partition even when timestamps tie" },
+        { "id": "b", "text": "RANK() cannot be used inside subqueries" },
+        { "id": "c", "text": "ROW_NUMBER() skips NULL user_id values automatically" },
+        { "id": "d", "text": "RANK() sorts in ascending order regardless of DESC" }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Unlike `RANK()`, which assigns rank 1 to all tied rows, `ROW_NUMBER()` assigns unique sequential numbers so `WHERE rn = 1` strictly returns one row per `user_id`.",
+      "marks": 2,
+      "negativeMarks": 0.5,
+      "tags": ["sql", "window"]
+    },
+    {
+      "id": "de-m1-q03",
+      "type": "multiple_choice",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-intelligence-platform",
+      "topic": "Delta Operations",
+      "difficulty": "intermediate",
+      "question": "Which **two** operations rewrite or consolidate data files in a Delta table without changing logical row contents?",
+      "options": [
+        { "id": "a", "text": "OPTIMIZE compaction" },
+        { "id": "b", "text": "DROP TABLE" },
+        { "id": "c", "text": "Z-Order clustering" },
+        { "id": "d", "text": "TRUNCATE TABLE" }
+      ],
+      "correctAnswers": ["a", "c"],
+      "partialMarking": false,
+      "explanation": "`OPTIMIZE` compacts small files and `ZORDER BY` co-locates related values while preserving the exact logical dataset.",
+      "marks": 2,
+      "negativeMarks": 0.5,
+      "tags": ["optimize", "zorder"]
+    },
+    {
+      "id": "de-m1-q04",
+      "type": "single_choice",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-intelligence-platform",
+      "topic": "Three-Level Namespace",
+      "difficulty": "beginner",
+      "question": "What is the standard ordering of identifiers in a unified catalog three-level namespace?",
+      "options": [
+        { "id": "a", "text": "catalog.schema.table" },
+        { "id": "b", "text": "schema.catalog.table" },
+        { "id": "c", "text": "table.schema.catalog" },
+        { "id": "d", "text": "workspace.cluster.table" }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Unified governance uses `catalog.schema.table` (also referred to as `catalog.database.table`) to isolate environments and domains.",
+      "marks": 2,
+      "negativeMarks": 0.5,
+      "tags": ["governance", "namespace"]
+    },
+    {
+      "id": "de-m1-q05",
+      "type": "scenario",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-ingestion",
+      "topic": "Schema Evolution",
+      "difficulty": "advanced",
+      "question": "An upstream JSON event producer adds a new optional `device_os` field. Your existing batch ingestion job fails with a schema mismatch error.\n\nWhich setting allows Delta Lake to safely incorporate the newly added column during merge/append?",
+      "options": [
+        { "id": "a", "text": "Enable mergeSchema = true on the write operation" },
+        { "id": "b", "text": "Disable the transaction log directory" },
+        { "id": "c", "text": "Convert the table to unindexed CSV" },
+        { "id": "d", "text": "Run VACUUM with 0 hours retention" }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Setting `mergeSchema = true` permits additive schema evolution while preserving compatibility with existing columns.",
+      "marks": 2,
+      "negativeMarks": 0.5,
+      "tags": ["schema-evolution"]
+    }
+  ]
+}

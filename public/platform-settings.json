@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "platformName": "CertPrepHub",
+  "supportEmail": "support@certprephub.com",
+  "defaultPassingPercentage": 70,
+  "defaultAllowResume": true,
+  "defaultAllowReview": true,
+  "autosaveDebounceMs": 1500,
+  "maxActiveAttemptsPerUser": 3,
+  "maintenanceMode": false
+}

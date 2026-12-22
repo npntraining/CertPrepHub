@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "databricks-data-engineer",
+  "categoryId": "data-engineering",
+  "slug": "databricks-data-engineer-associate",
+  "title": "Databricks Certified Data Engineer Associate",
+  "shortDescription": "Master lakehouse architecture, ETL ingestion, Delta Lake transactions, and governance.",
+  "description": "Structured module-wise practice tests and realistic timed mock examinations covering lakehouse storage, incremental ingestion, SQL transformations, Delta Lake ACID guarantees, and catalog governance.",
+  "thumbnail": "/images/courses/databricks.svg",
+  "difficulty": "intermediate",
+  "language": "en",
+  "tags": [
+    "Databricks",
+    "Lakehouse",
+    "Delta Lake",
+    "SQL",
+    "Data Engineering"
+  ],
+  "pricing": {
+    "currency": "INR",
+    "sixMonthPrice": 6,
+    "oneYearPrice": 10,
+    "requiresSubscription": true
+  },
+  "isPublished": true,
+  "isFeatured": true,
+  "sortOrder": 1
+}

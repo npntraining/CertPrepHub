@@ -1,0 +1,230 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && (request.auth.token.admin == true
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isAssignedUser(userId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/authUidIndex/$(request.auth.uid))
+        && get(/databases/$(database)/documents/authUidIndex/$(request.auth.uid)).data.userId == userId;
+    }
+
+    function isPublishedDoc() {
+      return resource.data.isPublished == true || resource.data.status == 'published';
+    }
+
+    // Default deny everything not explicitly permitted
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Public catalog metadata (published only; admins may also read drafts)
+    match /categories/{categoryId} {
+      allow read: if isPublishedDoc() || isAdmin();
+      allow write: if false;
+    }
+
+    match /courses/{courseId} {
+      allow read: if isPublishedDoc() || isAdmin();
+      allow write: if false;
+    }
+
+    match /modules/{moduleId} {
+      allow read: if isPublishedDoc() || isAdmin();
+      allow write: if false;
+    }
+
+    match /tests/{testId} {
+      allow read: if isPublishedDoc() || isAdmin();
+      allow write: if false;
+    }
+
+    match /platformSettings/public {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /platformSettings/{docId} {
+      allow read: if docId == 'public' || isAdmin();
+      allow write: if false;
+    }
+
+    // Protected server-only collections stay locked
+    match /testVersions/{versionId} {
+      allow read, write: if false;
+
+      match /questions/{questionId} {
+        allow read, write: if false;
+      }
+    }
+
+    match /privateAnswerKeys/{versionId} {
+      allow read, write: if false;
+
+      match /answers/{questionId} {
+        allow read, write: if false;
+      }
+    }
+
+    // Sequential user counter: strictly 1-time increment when user has no authUidIndex yet
+    match /counters/users {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn()
+        && !exists(/databases/$(database)/documents/authUidIndex/$(request.auth.uid))
+        && request.resource.data.nextNumber == 2;
+      allow update: if isSignedIn()
+        && !exists(/databases/$(database)/documents/authUidIndex/$(request.auth.uid))
+        && request.resource.data.nextNumber == resource.data.nextNumber + 1;
+      allow delete: if false;
+    }
+
+    // Immutable Firebase Auth UID -> Sequential User001 lookup
+    match /authUidIndex/{authUid} {
+      allow read: if (isSignedIn() && (resource == null || authUid == request.auth.uid)) || isAdmin();
+      allow create: if isSignedIn()
+        && authUid == request.auth.uid
+        && request.resource.data.authUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // O(1) attempt & payment lookup indexes
+    match /attemptIndex/{attemptId} {
+      allow read: if (isSignedIn() && (resource == null || resource.data.authUid == request.auth.uid)) || isAdmin();
+      allow create: if isSignedIn() && request.resource.data.authUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /paymentIndex/{orderId} {
+      allow read: if (isSignedIn() && (resource == null || resource.data.authUid == request.auth.uid)) || isAdmin();
+      allow create: if isSignedIn() && request.resource.data.authUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Admin allowlist (read by owner/admin; managed strictly in Firebase Console or Admin SDK)
+    match /admins/{uid} {
+      allow read: if isSignedIn() && (uid == request.auth.uid || isAdmin());
+      allow write: if false;
+    }
+
+    // Registered users (all signed-up students; never allow self-promotion to admin)
+    match /registeredUsers/{userId} {
+      allow read: if isAssignedUser(userId) || isAdmin();
+      allow create: if isSignedIn()
+        && request.resource.data.authUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/authUidIndex/$(request.auth.uid)).data.userId == userId
+        && (!('role' in request.resource.data) || request.resource.data.role == 'student')
+        && (!('accountStatus' in request.resource.data) || request.resource.data.accountStatus == 'active');
+      allow update: if isAdmin() || (
+        isAssignedUser(userId)
+        && resource.data.authUid == request.auth.uid
+        && request.resource.data.authUid == request.auth.uid
+        && (!('role' in request.resource.data) || request.resource.data.role == 'student')
+        && (!('accountStatus' in request.resource.data) || request.resource.data.accountStatus == 'active')
+      );
+      allow delete: if false;
+    }
+
+    // Enrolled users & nested certifications hierarchy (owner-scoped + admin actions on Spark plan)
+    match /enrolledUsers/{userId} {
+      allow read: if isAssignedUser(userId) || isAdmin();
+      allow create, update: if isAdmin() || (
+        isAssignedUser(userId)
+        && request.resource.data.authUid == request.auth.uid
+        && request.resource.data.userId == userId
+      );
+      allow delete: if false;
+
+      match /bookmarks/{questionId} {
+        allow read: if isAssignedUser(userId) || isAdmin();
+        allow create, update: if isAssignedUser(userId) && request.resource.data.authUid == request.auth.uid;
+        allow delete: if isAssignedUser(userId);
+      }
+
+      match /certifications/{certificationId} {
+        allow read: if isAssignedUser(userId) || isAdmin();
+        allow create, update: if isAdmin() || (
+          isAssignedUser(userId)
+          && request.resource.data.authUid == request.auth.uid
+          && request.resource.data.userId == userId
+        );
+        allow delete: if false;
+
+        match /payments/{orderId} {
+          allow read: if isAssignedUser(userId) || isAdmin();
+          allow create, update: if isAssignedUser(userId) && request.resource.data.authUid == request.auth.uid;
+          allow delete: if false;
+        }
+
+        match /testEnrollments/{testId} {
+          allow read: if isAssignedUser(userId) || isAdmin();
+          allow create: if isAssignedUser(userId) && request.resource.data.authUid == request.auth.uid;
+          allow update: if isAdmin() || (isAssignedUser(userId) && request.resource.data.authUid == request.auth.uid);
+          allow delete: if false;
+        }
+
+        match /attempts/{attemptId} {
+          allow read: if isAssignedUser(userId) || isAdmin();
+          allow create, update: if isAssignedUser(userId) && request.resource.data.authUid == request.auth.uid;
+          allow delete: if false;
+
+          match /responses/{questionId} {
+            allow read: if isAssignedUser(userId) || isAdmin();
+            allow write: if isAssignedUser(userId);
+          }
+        }
+
+        match /results/{attemptId} {
+          allow read: if isAssignedUser(userId) || isAdmin();
+          allow create: if isAssignedUser(userId) && request.resource.data.authUid == request.auth.uid;
+          allow update, delete: if false;
+        }
+      }
+    }
+
+    // Collection-group read access for owner & admin dashboards
+    match /{path=**}/certifications/{certificationId} {
+      allow read: if (isSignedIn() && resource.data.authUid == request.auth.uid) || isAdmin();
+    }
+
+    match /{path=**}/payments/{orderId} {
+      allow read: if (isSignedIn() && resource.data.authUid == request.auth.uid) || isAdmin();
+    }
+
+    match /{path=**}/testEnrollments/{testId} {
+      allow read: if (isSignedIn() && resource.data.authUid == request.auth.uid) || isAdmin();
+    }
+
+    match /{path=**}/attempts/{attemptId} {
+      allow read: if (isSignedIn() && resource.data.authUid == request.auth.uid) || isAdmin();
+    }
+
+    match /{path=**}/results/{attemptId} {
+      allow read: if (isSignedIn() && resource.data.authUid == request.auth.uid) || isAdmin();
+    }
+
+    // Audit logs (admin readable & appendable on Spark)
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /contentImports/{importId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /rateLimits/{limitId} {
+      allow read, write: if false;
+    }
+  }
+}

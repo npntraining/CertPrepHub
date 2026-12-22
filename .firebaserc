@@ -1,0 +1,8 @@
+{
+  "projects": {
+    "default": "examforge-web",
+    "development": "your-dev-firebase-project-id",
+    "staging": "your-staging-firebase-project-id",
+    "production": "your-prod-firebase-project-id"
+  }
+}

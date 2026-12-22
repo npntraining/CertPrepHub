@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "id": "data-engineering",
+      "slug": "data-engineering",
+      "title": "Data Engineering",
+      "description": "Lakehouse architectures, distributed pipelines, Delta Lake storage, and governance.",
+      "icon": "Database",
+      "sortOrder": 1,
+      "isPublished": true
+    },
+    {
+      "id": "cloud-computing",
+      "slug": "cloud-computing",
+      "title": "Cloud Computing",
+      "description": "Cloud infrastructure, networking, IAM security, serverless compute, and cost governance.",
+      "icon": "Cloud",
+      "sortOrder": 2,
+      "isPublished": true
+    },
+    {
+      "id": "programming",
+      "slug": "programming",
+      "title": "Programming",
+      "description": "Core algorithms, data structures, Python idioms, SQL querying, and software design.",
+      "icon": "Code2",
+      "sortOrder": 3,
+      "isPublished": true
+    },
+    {
+      "id": "database",
+      "slug": "database",
+      "title": "Database",
+      "description": "Relational modeling, indexing, transactions, query tuning, and analytical SQL.",
+      "icon": "Server",
+      "sortOrder": 4,
+      "isPublished": true
+    }
+  ]
+}

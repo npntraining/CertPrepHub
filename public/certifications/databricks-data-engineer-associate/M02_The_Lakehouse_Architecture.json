@@ -1,0 +1,552 @@
+{
+    "modules": [
+        {
+            "id": 1,
+            "title": "Lakehouse Architecture: Bridging Data Lake and Warehouse",
+            "courseName": "Databricks: Unified Data Engineering on the Lakehouse for Data Engineers",
+            "moduleId": "M02",
+            "duration": 1800,
+            "description": "Test your understanding and reinforce your learning with our comprehensive quizzes. Each question is carefully designed to challenge your knowledge on key concepts covered.",
+            "topics": [
+                "Lakehouse Architecture (Data Lake, Data Warehouse, Open Table Formats)",
+                "Delta Lake Fundamentals (Transaction Log, ACID Transactions)",
+                "Reading and Writing Delta Tables",
+                "Schema Enforcement and Schema Evolution",
+                "Time Travel and Table History",
+                "Table Optimization (OPTIMIZE, Z-Ordering)"
+            ],
+            "passThreshold": 75,
+            "questions": [
+                {
+                    "id": 1,
+                    "type": "single_choice",
+                    "question": "Which Delta Lake component is primarily responsible for providing ACID transactions on data stored in cloud object storage?",
+                    "options": [
+                        "The transaction log (`_delta_log`)",
+                        "The Parquet file footer",
+                        "The Spark driver cache",
+                        "The cluster event log"
+                    ],
+                    "answer": "The transaction log (`_delta_log`)",
+                    "explanation": "The transaction log records every committed change to a Delta table in order. Readers use it to determine which data files make up a consistent version of the table.",
+                    "points": "1"
+                },
+                {
+                    "id": 2,
+                    "type": "multiple_choice",
+                    "question": "Which two capabilities does **Delta Lake** add on top of plain Parquet files in a Lakehouse?",
+                    "options": [
+                        "Schema enforcement that rejects incompatible writes",
+                        "Time travel to earlier versions of a table",
+                        "Automatic creation of machine learning models",
+                        "Removal of the need for any compute to query data"
+                    ],
+                    "answer": [
+                        "Schema enforcement that rejects incompatible writes",
+                        "Time travel to earlier versions of a table"
+                    ],
+                    "hint": "Think about data quality on write and access to table history.",
+                    "explanation": "Delta Lake validates the schema of incoming data and keeps a versioned transaction log, which enables queries against earlier table states while the required files are retained.",
+                    "points": "2"
+                },
+                {
+                    "id": 3,
+                    "type": "true_false",
+                    "question": "True or False: Running `OPTIMIZE` on a Delta table immediately deletes the old small files from cloud storage.",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": "False",
+                    "explanation": "`OPTIMIZE` writes compacted files and marks the old ones as removed in the transaction log. The old files stay in storage until `VACUUM` deletes them after the retention period.",
+                    "points": "1"
+                },
+                {
+                    "id": 4,
+                    "type": "fill-in-blank",
+                    "question": "Complete the SQL statement to return the `prod.silver.orders` table to the state it had at version 5:",
+                    "code": "___ TABLE prod.silver.orders\nTO ___ AS OF 5;",
+                    "answer": [
+                        "RESTORE",
+                        "VERSION"
+                    ],
+                    "hint": "The first keyword rolls a table back, and the second refers to a commit number rather than a time.",
+                    "explanation": "`RESTORE TABLE ... TO VERSION AS OF 5` restores the table to version 5, provided the files for that version are still available.",
+                    "points": "2"
+                },
+                {
+                    "id": 5,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Drag the SQL keywords into the blanks to compact files and co-locate data by `customer_id`:",
+                    "codeTemplate": "___ prod.silver.sales\n___ BY (customer_id);",
+                    "options": [
+                        "OPTIMIZE",
+                        "ZORDER",
+                        "VACUUM",
+                        "PARTITIONED"
+                    ],
+                    "answer": [
+                        "OPTIMIZE",
+                        "ZORDER"
+                    ],
+                    "hint": "One command compacts files, and its clause improves data skipping.",
+                    "explanation": "`OPTIMIZE ... ZORDER BY` compacts small files and co-locates related values, which helps queries skip files. For new tables, Databricks recommends liquid clustering instead.",
+                    "points": "2"
+                },
+                {
+                    "id": 6,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": false,
+                    "question": "Select the SQL keywords from each dropdown to view the commit history of a Delta table:",
+                    "codeTemplate": "___ ___ prod.silver.sales;",
+                    "options": [
+                        "DESCRIBE",
+                        "HISTORY",
+                        "DETAIL",
+                        "SHOW"
+                    ],
+                    "answer": [
+                        "DESCRIBE",
+                        "HISTORY"
+                    ],
+                    "hint": "You want to describe the table's past operations.",
+                    "explanation": "`DESCRIBE HISTORY` lists table versions with details such as the timestamp, user and operation.",
+                    "points": "2"
+                },
+                {
+                    "id": 8,
+                    "type": "code_mcq",
+                    "question": "The Delta table `prod.silver.payments` has the columns `id` and `amount`. The DataFrame `df` has `id`, `amount` and a new column `channel`. Automatic schema evolution is not enabled.\n\n```python\ndf.write.format('delta').mode('append').saveAsTable('prod.silver.payments')\n```\n\nWhat happens when this code runs?",
+                    "options": [
+                        "The write fails with a schema mismatch and no data is committed",
+                        "The new column is added and all the rows are appended",
+                        "The rows are appended and the new column is silently dropped",
+                        "The table is overwritten using the schema of the DataFrame"
+                    ],
+                    "answer": "The write fails with a schema mismatch and no data is committed",
+                    "explanation": "Delta Lake enforces the table schema on write. To allow the new column, add `.option('mergeSchema', 'true')` to the write.",
+                    "points": "2"
+                },
+                {
+                    "id": 9,
+                    "type": "single_choice",
+                    "question": "What does readVersion represent in Delta Lake transaction history?",
+                    "options": [
+                        "The version number created by the current transaction",
+                        "The table snapshot version that the transaction read before committing",
+                        "The version of Apache Spark used for execution",
+                        "The schema version of the DataFrame"
+                    ],
+                    "answer": "The table snapshot version that the transaction read before committing",
+                    "explanation": "readVersion identifies the Delta table snapshot read by a transaction. It is useful when examining transaction behavior and concurrent operations.",
+                    "points": "1"
+                },
+                {
+                    "id": 10,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to append new records to an existing Delta table.",
+                    "codeTemplate": "df.write \\\n    .format(\"___\") \\\n    .mode(\"___\") \\\n    .save(\"/mnt/delta/customers\")",
+                    "options": [
+                        "delta",
+                        "parquet",
+                        "append",
+                        "overwrite",
+                        "ignore"
+                    ],
+                    "answer": [
+                        "delta",
+                        "append"
+                    ],
+                    "hint": "Choose the Delta format and write mode that adds records without replacing existing data.",
+                    "explanation": "format('delta') specifies the Delta format. mode('append') adds records to the existing table.",
+                    "points": "1"
+                },
+                {
+                    "id": 11,
+                    "type": "single_choice",
+                    "question": "What is a Lakehouse architecture?",
+                    "options": [
+                        "A replacement for cloud storage",
+                        "A combination of Data Lake flexibility and Data Warehouse capabilities",
+                        "A streaming-only architecture",
+                        "A metadata-only system"
+                    ],
+                    "answer": "A combination of Data Lake flexibility and Data Warehouse capabilities",
+                    "explanation": "A Lakehouse combines scalable data lake storage with capabilities such as ACID transactions, data management, and analytical processing.",
+                    "points": "1"
+                },
+                {
+                    "id": 12,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to read a specific historical version of a Delta table.",
+                    "codeTemplate": "df = spark.read \\\n    .format(\"delta\") \\\n    .option(\"___\", 2) \\\n    .load(\"/mnt/delta/customers\")",
+                    "options": [
+                        "versionAsOf",
+                        "timestampAsOf",
+                        "readVersion",
+                        "startingVersion"
+                    ],
+                    "answer": [
+                        "versionAsOf"
+                    ],
+                    "hint": "Use the Delta reader option that specifies a historical version number.",
+                    "explanation": "versionAsOf reads the Delta table snapshot corresponding to the specified version number.",
+                    "points": "1"
+                },
+                {
+                    "id": 13,
+                    "type": "single_choice",
+                    "question": "How many Parquet data files are created in a Delta table for a single write transaction?",
+                    "options": [
+                        "Always one Parquet file",
+                        "Always two Parquet files",
+                        "Depends on the number of output partitions and files generated by the write operation",
+                        "Exactly one file per transaction log entry"
+                    ],
+                    "answer": "Depends on the number of output partitions and files generated by the write operation",
+                    "explanation": "A single Delta write transaction can generate multiple Parquet files. The number depends on DataFrame partitions, file sizing, and the write operation.",
+                    "points": "1"
+                },
+                {
+                    "id": 14,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to create a Delta table from an existing DataFrame and register it in the catalog.",
+                    "codeTemplate": "df.write.format(\"delta\") \\\n    .mode(\"overwrite\") \\\n    .___(\"retail.customers\")",
+                    "options": [
+                        "saveAsTable",
+                        "save",
+                        "load",
+                        "insertInto"
+                    ],
+                    "answer": [
+                        "saveAsTable"
+                    ],
+                    "hint": "Use the DataFrameWriter method that creates and registers a catalog table.",
+                    "explanation": "saveAsTable() writes the DataFrame as a table registered in the configured catalog.",
+                    "points": "1"
+                },
+                {
+                    "id": 15,
+                    "type": "single_choice",
+                    "question": "What is the primary difference between Schema Enforcement and Schema Evolution in Delta Lake?",
+                    "options": [
+                        "Schema Enforcement validates incoming data, while Schema Evolution allows supported schema changes",
+                        "Both automatically delete invalid records",
+                        "Schema Enforcement adds columns, while Schema Evolution prevents changes",
+                        "Both are used only for query optimization"
+                    ],
+                    "answer": "Schema Enforcement validates incoming data, while Schema Evolution allows supported schema changes",
+                    "explanation": "Schema Enforcement checks incoming data against the existing schema. Schema Evolution allows compatible changes, such as adding new columns, when enabled.",
+                    "points": "1"
+                },
+                {
+                    "id": 16,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to retrieve a historical snapshot of a Delta table using a timestamp.",
+                    "codeTemplate": "df = spark.read \\\n    .format(\"delta\") \\\n    .option(\"___\", \"2026-11-01 10:00:00\") \\\n    .load(\"/mnt/delta/customers\")",
+                    "options": [
+                        "timestampAsOf",
+                        "versionAsOf",
+                        "readTimestamp",
+                        "history"
+                    ],
+                    "answer": [
+                        "timestampAsOf"
+                    ],
+                    "hint": "Choose the Delta reader option that accepts a timestamp.",
+                    "explanation": "timestampAsOf retrieves the Delta table snapshot corresponding to the specified timestamp, provided the required historical data is retained.",
+                    "points": "1"
+                },
+                {
+                    "id": 17,
+                    "type": "single_choice",
+                    "question": "How many JSON commit files are normally created in the _delta_log directory for a successful Delta Lake transaction?",
+                    "options": [
+                        "One JSON commit file per successful transaction",
+                        "One JSON file per Parquet file",
+                        "Two JSON files per transaction",
+                        "One JSON file per output partition"
+                    ],
+                    "answer": "One JSON commit file per successful transaction",
+                    "explanation": "Each successful transaction normally creates one versioned JSON commit file in _delta_log. Checkpoint files are separate and are not created for every transaction.",
+                    "points": "1"
+                },
+                {
+                    "id": 18,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": false,
+                    "question": "Complete the PySpark code to access a Delta table using its storage path and retrieve its transaction history.",
+                    "codeTemplate": "from delta.tables import DeltaTable\n\ndeltaTable = DeltaTable.___(spark, \"/mnt/delta/customers\")\nhistory_df = deltaTable.___()\nhistory_df.show()",
+                    "options": [
+                        "forPath",
+                        "forName",
+                        "history",
+                        "detail",
+                        "vacuum"
+                    ],
+                    "answer": [
+                        "forPath",
+                        "history"
+                    ],
+                    "hint": "Use the DeltaTable method for path-based access followed by the history method.",
+                    "explanation": "DeltaTable.forPath() retrieves a DeltaTable object using its storage path. history() returns transaction history as a DataFrame.",
+                    "points": "1"
+                },
+                {
+                    "id": 19,
+                    "type": "single_choice",
+                    "question": "What is the primary role of the Delta Lake Transaction Log?",
+                    "options": [
+                        "Store actual Parquet records",
+                        "Track table changes and maintain consistent table snapshots",
+                        "Execute Python code",
+                        "Compress all data files"
+                    ],
+                    "answer": "Track table changes and maintain consistent table snapshots",
+                    "explanation": "The transaction log records changes to a Delta table, including added and removed files and metadata updates.",
+                    "points": "1"
+                },
+                {
+                    "id": 20,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to write a DataFrame as a Delta table at a storage path.",
+                    "codeTemplate": "df.write \\\n    .___(\"delta\") \\\n    .mode(\"overwrite\") \\\n    .___(\"/mnt/delta/products\")",
+                    "options": [
+                        "format",
+                        "save",
+                        "load",
+                        "saveAsTable",
+                        "option"
+                    ],
+                    "answer": [
+                        "format",
+                        "save"
+                    ],
+                    "hint": "Specify the storage format and the method used to write data to a path.",
+                    "explanation": "format('delta') specifies Delta Lake as the storage format, and save() writes the DataFrame to the specified location.",
+                    "points": "1"
+                },
+                {
+                    "id": 21,
+                    "type": "single_choice",
+                    "question": "What is the purpose of userMetadata in a Delta Lake transaction?",
+                    "options": [
+                        "To store actual Parquet data",
+                        "To attach custom information or context to a transaction",
+                        "To automatically generate table partitions",
+                        "To store the complete table schema"
+                    ],
+                    "answer": "To attach custom information or context to a transaction",
+                    "explanation": "userMetadata allows developers to attach custom descriptive information to a transaction. It can be configured using spark.databricks.delta.commitInfo.userMetadata and inspected in transaction history.",
+                    "points": "1"
+                },
+                {
+                    "id": 22,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": false,
+                    "question": "Complete the PySpark code to enable schema evolution when appending data with additional columns to a Delta table.",
+                    "codeTemplate": "df.write \\\n    .format(\"delta\") \\\n    .mode(\"append\") \\\n    .option(\"___\", \"true\") \\\n    .save(\"/mnt/delta/customers\")",
+                    "options": [
+                        "mergeSchema",
+                        "overwriteSchema",
+                        "schemaEvolution",
+                        "inferSchema"
+                    ],
+                    "answer": [
+                        "mergeSchema"
+                    ],
+                    "hint": "Use the DataFrameWriter option that merges incoming columns with the existing table schema.",
+                    "explanation": "mergeSchema enables supported schema evolution during Delta write operations, allowing compatible new columns to be added.",
+                    "points": "1"
+                },
+                {
+                    "id": 23,
+                    "type": "single_choice",
+                    "question": "What is a Data Lake primarily designed to store?",
+                    "options": [
+                        "Only structured data",
+                        "Only processed data",
+                        "Raw data in its native format",
+                        "Aggregated business reports"
+                    ],
+                    "answer": "Raw data in its native format",
+                    "explanation": "A Data Lake stores structured, semi-structured, and unstructured data in its original format.",
+                    "points": "1"
+                },
+                {
+                    "id": 24,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to load data from a Delta table stored at a specific path.",
+                    "codeTemplate": "df = spark.read \\\n    .___(\"delta\") \\\n    .___(\"/mnt/delta/customers\")",
+                    "options": [
+                        "format",
+                        "load",
+                        "save",
+                        "option",
+                        "table"
+                    ],
+                    "answer": [
+                        "format",
+                        "load"
+                    ],
+                    "hint": "Specify the data source format and the storage path.",
+                    "explanation": "spark.read.format('delta').load(path) reads data from a Delta table stored at the specified path.",
+                    "points": "1"
+                },
+                {
+                    "id": 25,
+                    "type": "single_choice",
+                    "question": "Which storage approach is commonly used by a Data Lake?",
+                    "options": [
+                        "Row-based relational storage",
+                        "Object storage like Amazon S3 or ADLS",
+                        "In-memory cache only",
+                        "Proprietary database storage"
+                    ],
+                    "answer": "Object storage like Amazon S3 or ADLS",
+                    "explanation": "Data Lakes commonly use scalable object storage such as Amazon S3, Azure Data Lake Storage, and Google Cloud Storage.",
+                    "points": "1"
+                },
+                {
+                    "id": 26,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": false,
+                    "question": "Complete the PySpark code to replace the existing Delta table schema while overwriting its data.",
+                    "codeTemplate": "df.write \\\n    .format(\"delta\") \\\n    .mode(\"overwrite\") \\\n    .option(\"___\", \"true\") \\\n    .save(\"/mnt/delta/products\")",
+                    "options": [
+                        "overwriteSchema",
+                        "mergeSchema",
+                        "inferSchema",
+                        "schemaEvolution"
+                    ],
+                    "answer": [
+                        "overwriteSchema"
+                    ],
+                    "hint": "Choose the option that replaces the existing schema during overwrite.",
+                    "explanation": "overwriteSchema allows the schema of an existing Delta table to be replaced during an overwrite operation.",
+                    "points": "1"
+                },
+                {
+                    "id": 27,
+                    "type": "single_choice",
+                    "question": "What problem does Delta Lake primarily solve?",
+                    "options": [
+                        "Lack of storage scalability",
+                        "Slow machine learning training",
+                        "Reliability and consistency issues in traditional Data Lakes",
+                        "High cost of data warehouses"
+                    ],
+                    "answer": "Reliability and consistency issues in traditional Data Lakes",
+                    "explanation": "Delta Lake adds ACID transactions, schema enforcement, schema evolution, and time travel to data lakes.",
+                    "points": "1"
+                },
+                {
+                    "id": 28,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to load a registered Delta table using its catalog name.",
+                    "codeTemplate": "df = spark.read \\\n    .___(\"retail.customers\")",
+                    "options": [
+                        "table",
+                        "format",
+                        "load",
+                        "save"
+                    ],
+                    "answer": [
+                        "table"
+                    ],
+                    "hint": "Use the Spark read API designed for accessing registered tables.",
+                    "explanation": "spark.read.table() loads a registered table using its catalog and table name.",
+                    "points": "1"
+                },
+                {
+                    "id": 29,
+                    "type": "single_choice",
+                    "question": "Which schema approach is typically associated with a traditional Data Warehouse?",
+                    "options": [
+                        "Schema-on-read",
+                        "Schema-on-write",
+                        "No schema",
+                        "Dynamic schema only"
+                    ],
+                    "answer": "Schema-on-write",
+                    "explanation": "Schema-on-write applies a predefined schema when data is loaded, helping maintain structured and consistent data.",
+                    "points": "1"
+                },
+                {
+                    "id": 30,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to create a Delta table using an existing DataFrame and write it to a catalog.",
+                    "codeTemplate": "df.write.format(\"delta\") \\\n    .mode(\"overwrite\") \\\n    .___(\"retail.products\")",
+                    "options": [
+                        "saveAsTable",
+                        "save",
+                        "load",
+                        "insertInto"
+                    ],
+                    "answer": [
+                        "saveAsTable"
+                    ],
+                    "hint": "Use the DataFrameWriter method that saves data as a registered catalog table.",
+                    "explanation": "saveAsTable() creates or replaces the registered table, depending on the write mode.",
+                    "points": "1"
+                },
+                {
+                    "id": 31,
+                    "type": "single_choice",
+                    "question": "Which of the following is an example of an Open Table Format?",
+                    "options": [
+                        "CSV",
+                        "Parquet",
+                        "Delta Lake",
+                        "JSON"
+                    ],
+                    "answer": "Delta Lake",
+                    "explanation": "Delta Lake is an open-source table format that adds transactional capabilities and table management features to data lakes.",
+                    "points": "1"
+                },
+                {
+                    "id": 32,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Complete the PySpark code to access a Delta table using its DeltaTable API and check whether the path contains a Delta table.",
+                    "codeTemplate": "from delta.tables import DeltaTable\n\nexists = DeltaTable.___(spark, \"/mnt/delta/customers\")",
+                    "options": [
+                        "isDeltaTable",
+                        "forPath",
+                        "forName",
+                        "history"
+                    ],
+                    "answer": [
+                        "isDeltaTable"
+                    ],
+                    "hint": "Use the static DeltaTable method that checks the Delta transaction log at a path.",
+                    "explanation": "DeltaTable.isDeltaTable() returns True if the specified path contains a valid Delta table.",
+                    "points": "1"
+                },
+                {
+                    "id": 33,
+                    "type": "single_choice",
+                    "question": "What is the primary purpose of a Data Warehouse?",
+                    "options": [
+                        "Store raw unprocessed data",
+                        "Support operational transactions",
+                        "Enable analytical and reporting workloads",
+                        "Host streaming data only"
+                    ],
+                    "answer": "Enable analytical and reporting workloads",
+                    "explanation": "A Data Warehouse is optimized for analytical queries, reporting, and business intelligence.",
+                    "points": "1"
+                }
+            ]
+        }
+    ]
+}

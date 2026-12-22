@@ -1,0 +1,232 @@
+{
+    "modules": [
+        {
+            "id": 1,
+            "title": "Practice Test all Domain",
+            "questions": [
+                {
+                    "id": 201,
+                    "type": "single_choice",
+                    "question": "A data engineering team manages several production Delta tables that are updated frequently by automated pipelines.\n\nThe team needs the ability to:\n\n- Recover from accidental updates or deletions.\n- Review earlier versions of tables.\n- Audit historical data changes.\n\nWhich Delta Lake capability best supports these requirements?",
+                    "options": [
+                        "Photon",
+                        "Delta Caching",
+                        "VACUUM",
+                        "Time Travel"
+                    ],
+                    "answer": "Time Travel",
+                    "explanation": "Time Travel is correct because it allows users to query previous versions of Delta tables and recover earlier table states using RESTORE, provided the required historical files are still retained. This supports recovery from accidental changes, historical auditing, and access to earlier table states.",
+                    "points": "1"
+                },
+                {
+                    "id": 202,
+                    "type": "multiple_choice",
+                    "question": "Which two capabilities are provided natively by Databricks **Auto Loader** (`cloudFiles`) when ingesting files incrementally from cloud object storage?",
+                    "options": [
+                        "Automatic schema inference and schema evolution tracking via `schemaLocation`",
+                        "Incremental tracking of already-ingested files using a checkpoint",
+                        "Replacing the need for cloud object storage permissions",
+                        "Automatic conversion of Power BI dashboards into Delta tables"
+                    ],
+                    "answer": [
+                        "Automatic schema inference and schema evolution tracking via `schemaLocation`",
+                        "Incremental tracking of already-ingested files using a checkpoint"
+                    ],
+                    "hint": "Think about how Auto Loader handles new columns and avoids reprocessing previously loaded files.",
+                    "explanation": "Auto Loader uses `cloudFiles.schemaLocation` to infer and evolve schemas over time and Structured Streaming checkpoints to process each newly arrived file exactly once.",
+                    "points": "2"
+                },
+                {
+                    "id": 203,
+                    "type": "true_false",
+                    "question": "True or False: When you run `DROP TABLE` on a Unity Catalog **External Table**, only the table metadata in the metastore is removed while the underlying data files in cloud object storage remain intact.",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": "True",
+                    "explanation": "For **external tables**, Unity Catalog governs metadata and access control but does not own the storage lifecycle of the underlying files, so `DROP TABLE` leaves the data files untouched. (By contrast, dropping a managed table marks both metadata and data files for deletion.)",
+                    "points": "1"
+                },
+                {
+                    "id": 204,
+                    "type": "fill-in-blank",
+                    "question": "Complete the Databricks SQL statement to idempotently load JSON files from cloud object storage into the `prod.bronze.orders` Delta table:",
+                    "code": "COPY ___ prod.bronze.orders\nFROM 'abfss://raw@acct.dfs.core.windows.net/orders/'\nFILEFORMAT = ___;",
+                    "answer": [
+                        "INTO",
+                        "JSON"
+                    ],
+                    "hint": "Use the idempotent load keyword paired with `COPY` and the source file format specified in the prompt.",
+                    "explanation": "`COPY INTO` tracks previously loaded files to provide idempotent batch ingestion, and `FILEFORMAT = JSON` tells Databricks how to parse the incoming raw files.",
+                    "points": "2"
+                },
+                {
+                    "id": 205,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": true,
+                    "question": "Drag the SQL keywords into the blanks to perform an upsert into the `silver.customers` Delta table:",
+                    "codeTemplate": "___ INTO silver.customers AS t\nUSING staging.updates AS s ON t.id = s.id\nWHEN MATCHED THEN ___ SET t.email = s.email;",
+                    "options": [
+                        "MERGE",
+                        "UPDATE",
+                        "TRUNCATE",
+                        "DROP"
+                    ],
+                    "answer": [
+                        "MERGE",
+                        "UPDATE"
+                    ],
+                    "hint": "Use the Delta Lake upsert statement and the clause that modifies matched rows.",
+                    "explanation": "`MERGE INTO ... WHEN MATCHED THEN UPDATE SET ...` atomically updates existing records matching the join key.",
+                    "points": "2"
+                },
+                {
+                    "id": 213,
+                    "type": "drag-fill-blank",
+                    "dragisEnabled": false,
+                    "question": "Select the SQL keywords from each dropdown to allow analysts to query the `prod.analytics.revenue` Unity Catalog table:",
+                    "codeTemplate": "GRANT ___ ON ___ prod.analytics.revenue TO `bi_analysts`;",
+                    "options": [
+                        "SELECT",
+                        "TABLE",
+                        "DROP",
+                        "CLUSTER"
+                    ],
+                    "answer": [
+                        "SELECT",
+                        "TABLE"
+                    ],
+                    "hint": "Choose the read privilege first and the Unity Catalog securable object type second.",
+                    "explanation": "`GRANT SELECT ON TABLE prod.analytics.revenue TO bi_analysts;` grants read-only query access on the governed table.",
+                    "points": "2"
+                },
+                {
+                    "id": 206,
+                    "type": "coding",
+                    "question": "Predict the exact stdout output produced by this Python data-quality normalization snippet:",
+                    "code": "statuses = ['ok', 'warn', 'ok']\nprint(','.join(sorted(set(s.upper() for s in statuses))))",
+                    "answer": "OK,WARN",
+                    "hint": "Uppercase each status, deduplicate with `set`, sort alphabetically, and join with a comma.",
+                    "explanation": "Uppercasing produces `['OK', 'WARN', 'OK']`, `set(...)` deduplicates to `{'OK', 'WARN'}`, `sorted(...)` orders them as `['OK', 'WARN']`, and `','.join(...)` prints `OK,WARN`.",
+                    "points": "2"
+                },
+                {
+                    "id": 207,
+                    "type": "code_mcq",
+                    "question": "Review the following Databricks SQL Delta Live Tables statement:\n\n```sql\nCREATE OR REFRESH STREAMING TABLE bronze_events\nAS SELECT * FROM STREAM read_files(\n  's3://corp-raw/events/',\n  format => 'json'\n);\n```\n\nWhat primary behavior does `STREAM read_files(...)` provide in this pipeline definition?",
+                    "options": [
+                        "Incrementally ingests only newly arrived JSON files using Auto Loader semantics",
+                        "Re-reads and overwrites the entire table from scratch on every run",
+                        "Exports the Delta table back into uncompressed JSON text files",
+                        "Disables checkpoint tracking across pipeline updates"
+                    ],
+                    "answer": "Incrementally ingests only newly arrived JSON files using Auto Loader semantics",
+                    "explanation": "Using `STREAM read_files(...)` inside a Delta Live Tables `STREAMING TABLE` leverages Auto Loader to incrementally process newly arriving files once as they land in cloud storage.",
+                    "points": "2"
+                },
+                {
+                    "id": 208,
+                    "type": "google-doc-mcq",
+                    "multiSelect": false,
+                    "question": "https://docs.google.com/document/d/17mNIRyvzCMXykRc70Hbm3vSm7Dyrv7We70xtM008w-8/edit?usp=sharing",
+                    "options": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                    ],
+                    "answer": "A",
+                    "referenceLink": "https://docs.google.com/document/d/17mNIRyvzCMXykRc70Hbm3vSm7Dyrv7We70xtM008w-8/edit?usp=sharing",
+                    "explanation": "Refer to the embedded Google Document problem statement and select the corresponding option A.",
+                    "points": "1"
+                },
+                {
+                    "id": 209,
+                    "type": "scenario",
+                    "question": "A scheduled Databricks Workflows multi-task job has four sequential tasks: `ingest_raw`, `transform_silver`, `build_gold`, and `publish_metrics`.\n\nLast night, `ingest_raw` and `transform_silver` succeeded, while `build_gold` failed due to a transient schema issue that has now been fixed.\n\nThe engineering team wants to finish the failed job run **without** re-executing the two already-successful upstream tasks. Which Workflows feature should they use?",
+                    "options": [
+                        "Repair Run to re-execute only the failed task and its downstream dependencies",
+                        "Delete the job definition and create a brand-new scheduled job",
+                        "Disable task dependencies so all four tasks run simultaneously",
+                        "Switch the job cluster to a single-node all-purpose cluster"
+                    ],
+                    "answer": "Repair Run to re-execute only the failed task and its downstream dependencies",
+                    "hint": "Think about the built-in Workflows recovery action designed to resume failed multi-task runs efficiently.",
+                    "explanation": "**Repair Run** lets you re-run only failed tasks (and any skipped downstream tasks) while reusing successful upstream task outputs, saving compute time and cost.",
+                    "points": "2"
+                },
+                {
+                    "id": 210,
+                    "type": "image_based",
+                    "question": "Inspect the medallion lakehouse diagram below. Which layer provides aggregated, business-ready tables optimized for BI dashboards and reporting?",
+                    "imageUrl": "/images/questions/delta-architecture.svg",
+                    "options": [
+                        "Bronze Layer",
+                        "Silver Layer",
+                        "Gold Layer",
+                        "Raw Landing Zone"
+                    ],
+                    "answer": "Gold Layer",
+                    "explanation": "In the medallion architecture, **Bronze** stores raw data, **Silver** stores cleaned and conformed tables, and **Gold** stores curated, aggregated business-level tables designed for BI dashboards and analytics.",
+                    "points": "1"
+                },
+                {
+                    "id": 211,
+                    "type": "passage_based",
+                    "passage": "Delta Live Tables (DLT) lets engineers declare data quality rules called **expectations** directly inside pipeline definitions. With `EXPECT`, invalid records are retained while metrics are logged. With `ON VIOLATION DROP ROW`, invalid records are filtered out before being written downstream. With `ON VIOLATION FAIL UPDATE`, the pipeline immediately aborts when a single record violates the rule.",
+                    "question": "Based on the passage above, which expectation action immediately halts pipeline execution if an invalid record is encountered?",
+                    "options": [
+                        "ON VIOLATION FAIL UPDATE",
+                        "ON VIOLATION DROP ROW",
+                        "EXPECT (warn only)",
+                        "AUTO COMPACT"
+                    ],
+                    "answer": "ON VIOLATION FAIL UPDATE",
+                    "explanation": "As stated in the passage, `ON VIOLATION FAIL UPDATE` immediately aborts the pipeline update whenever a record violates the defined data quality expectation.",
+                    "points": "1"
+                },
+                {
+                    "id": 212,
+                    "type": "matching",
+                    "question": "Match each Databricks platform capability on the left with its primary use case on the right.",
+                    "leftItems": [
+                        {
+                            "id": "l1",
+                            "text": "Auto Loader"
+                        },
+                        {
+                            "id": "l2",
+                            "text": "Workflows Repair Run"
+                        },
+                        {
+                            "id": "l3",
+                            "text": "Unity Catalog Volume"
+                        }
+                    ],
+                    "rightItems": [
+                        {
+                            "id": "r1",
+                            "text": "Governed storage and access control for non-tabular files"
+                        },
+                        {
+                            "id": "r2",
+                            "text": "Incrementally ingesting newly arriving cloud object files"
+                        },
+                        {
+                            "id": "r3",
+                            "text": "Re-running only failed and downstream tasks in a multi-task job"
+                        }
+                    ],
+                    "correctAnswers": [
+                        "l1:r2",
+                        "l2:r3",
+                        "l3:r1"
+                    ],
+                    "explanation": "Auto Loader incrementally ingests arriving files (`r2`), Workflows Repair Run retries only failed and downstream tasks (`r3`), and Unity Catalog Volumes govern non-tabular files (`r1`).",
+                    "points": "3"
+                }
+            ]
+        }
+    ]
+}

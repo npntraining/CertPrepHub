@@ -1,0 +1,23 @@
+{
+  "firestore": {
+    "rules": "firestore.spark.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "firebase.spark.json",
+      "**/.*",
+      "**/node_modules/**",
+      "functions/**",
+      "scripts/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

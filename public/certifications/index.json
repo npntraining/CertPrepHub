@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "courses": [
+    {
+      "id": "databricks-data-engineer",
+      "courseFile": "/certifications/databricks-data-engineer-associate/course.json",
+      "modulesFile": null,
+      "freeTestFile": "/certifications/databricks-data-engineer-associate/free-test.json",
+      "testFiles": [
+        "/certifications/databricks-data-engineer-associate/all-domain-practise-tests/practise1.json",
+        "/certifications/databricks-data-engineer-associate/all-domain-practise-tests/practise2.json",
+        "/certifications/databricks-data-engineer-associate/domain-wise-practise-tests/domain-01.json",
+        "/certifications/databricks-data-engineer-associate/domain-wise-practise-tests/domain-02.json",
+        "/certifications/databricks-data-engineer-associate/full-length-mock-exams/mock-01.json",
+        "/certifications/databricks-data-engineer-associate/full-length-mock-exams/mock-02.json",
+        "/certifications/databricks-data-engineer-associate/full-length-mock-exams/mock-03.json"
+      ]
+    }
+  ]
+}

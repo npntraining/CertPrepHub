@@ -1,0 +1,344 @@
+{
+    "modules": [
+        {
+            "id": 1,
+            "title": "Domain-Databricks Intelligence Platform",
+            "questions": [
+                {
+                    "id": 4,
+                    "question": "A data engineering team manages several production Delta tables that are updated frequently by automated pipelines.\n\nThe team needs the ability to:\n\n- Recover from accidental updates or deletions.\n- Review earlier versions of tables.\n- Audit historical data changes.\n\nWhich Delta Lake capability best supports these requirements?",
+                    "options": [
+                        "Photon",
+                        "Delta Caching",
+                        "VACUUM",
+                        "Time Travel"
+                    ],
+                    "answer": "Time Travel",
+                    "explanation": "Time Travel is correct because it allows users to query previous versions of Delta tables and recover earlier table states using RESTORE, provided the required historical files are still retained. This supports recovery from accidental changes, historical auditing, and access to earlier table states.",
+                    "points": "1"
+                },
+                {
+                    "id": 14,
+                    "question": "A data engineering team wants to reduce operational overhead for interactive analytics workloads in Databricks.\n\nThe team prefers a compute option that:\n\n- Automatically manages infrastructure provisioning.\n- Scales resources based on workload demand.\n- Reduces manual compute management.\n\nWhich compute option best meets these requirements?",
+                    "options": [
+                        "Serverless compute",
+                        "Compute Pools",
+                        "All-purpose compute",
+                        "Elastic Compute"
+                    ],
+                    "answer": "Serverless compute",
+                    "explanation": "This is correct because serverless compute automatically provisions and scales infrastructure based on workload demand while reducing the need for manual compute management. This helps simplify operational management for interactive analytics workloads.",
+                    "points": "1"
+                },
+                {
+                    "id": 16,
+                    "question": "A data engineering team is designing workloads for different usage patterns in Databricks.\n\nThe team has the following requirements:\n\n- Engineers need shared notebook environments with development-specific libraries already installed.\n- Production ETL pipelines should run in isolated environments.\n- Lightweight experimentation workloads should minimize infrastructure cost.\n\nWhich combination of compute options best matches these requirements?",
+                    "options": [
+                        "SQL warehouses for engineers, single-node compute for ETL pipelines, job compute for lightweight experimentation",
+                        "Single-node compute for engineers, serverless compute for ETL pipelines, multi-node all-purpose compute for lightweight experimentation",
+                        "Job compute for engineers, all-purpose compute for ETL pipelines, SQL warehouses for lightweight experimentation",
+                        "All-purpose compute for engineers, job compute for ETL pipelines, single-node compute for lightweight experimentation"
+                    ],
+                    "answer": "All-purpose compute for engineers, job compute for ETL pipelines, single-node compute for lightweight experimentation",
+                    "explanation": "This is correct because:\n\n- All-purpose compute supports shared notebook-based development environments with pre-installed libraries.\n- Job compute provides isolated environments for scheduled production ETL workloads.\n- Single-node compute is suitable for smaller-scale experimentation where minimizing infrastructure cost is important.",
+                    "points": "1"
+                },
+                {
+                    "id": 20,
+                    "question": "A data engineering team runs large Spark-based batch ETL pipelines overnight in Databricks to process clickstream and transaction data. The pipelines execute for several hours and process terabytes of data each night.\n\nThe workloads are designed to be fault tolerant, and occasional task retries do not impact overall pipeline completion.\n\nManagement wants to reduce infrastructure cost for these workloads while still maintaining scalable distributed processing capacity.\n\nWhich compute configuration best supports these requirements?",
+                    "options": [
+                        "Enable Photon for all workloads",
+                        "Use a smaller fixed-size cluster",
+                        "Use spot instances for worker nodes",
+                        "Use on-demand instances for worker nodes"
+                    ],
+                    "answer": "Use spot instances for worker nodes",
+                    "explanation": "This is correct because spot instances provide lower-cost compute capacity for workloads that can tolerate interruptions or retries. Large Spark-based batch ETL workloads are often suitable for spot instances because Spark can retry failed tasks and continue processing after worker interruptions.",
+                    "points": "1"
+                },
+                {
+                    "id": 22,
+                    "question": "A company currently stores large volumes of structured and unstructured data in cloud object storage. However, data engineers frequently encounter:\n\n- Unexpected schema changes to tables.\n- Failed or conflicting updates during concurrent writes.\n- Downstream reporting inconsistencies caused by partial data updates.\n\nThe company wants to continue using cloud object storage while improving reliability for analytical workloads.\n\nWhich technology best addresses these requirements?",
+                    "options": [
+                        "Delta Lake",
+                        "Parquet",
+                        "Delta Live Tables",
+                        "Unity Catalog"
+                    ],
+                    "answer": "Delta Lake",
+                    "explanation": "Delta Lake is correct because it adds transactional reliability, schema enforcement, and concurrency control capabilities on top of cloud object storage. This helps organizations build reliable analytical platforms while continuing to use open storage systems.",
+                    "points": "1"
+                },
+                {
+                    "id": 26,
+                    "question": "A company currently uses a Hive metastore to manage tables across multiple Databricks workspaces.\n\nDifferent teams manage permissions independently, making it difficult to enforce consistent governance policies and track data lineage centrally.\n\nThe company wants to:\n\n- Centralize access control.\n- Simplify governance management across workspaces.\n- Improve visibility into data lineage and auditing.\n\nWhich solution best addresses these requirements?",
+                    "options": [
+                        "Use Delta Lake tables for all workloads",
+                        "Use Delta Live Tables for all ingestion pipelines",
+                        "Migrate to Unity Catalog",
+                        "Enable Photon on existing compute resources"
+                    ],
+                    "answer": "Migrate to Unity Catalog",
+                    "explanation": "This is correct because Unity Catalog provides centralized governance, access control, lineage tracking, and auditing capabilities across Databricks workspaces. It helps organizations standardize governance management and simplify cross-workspace data access control.",
+                    "points": "1"
+                },
+                {
+                    "id": 40,
+                    "question": "A data engineering team is developing ETL pipelines in Databricks.\n\nSeveral engineers work collaboratively in notebooks throughout the day.\n\nThe team requires a compute environment that supports:\n\n- Interactive notebook development.\n- Multiple users attaching to the same compute.\n- Shared library configurations.\n- Collaborative development workflows.\n\nWhich compute option is most appropriate?",
+                    "options": [
+                        "Serverless compute",
+                        "Job compute",
+                        "SQL warehouse",
+                        "All-purpose compute"
+                    ],
+                    "answer": "All-purpose compute",
+                    "explanation": "All-purpose compute is designed for interactive notebook development and collaborative workflows. Multiple users can attach to the same compute, share a consistent runtime environment, and install custom libraries required for development and testing. This makes it well suited for teams that need flexibility over runtime configuration while collaborating on ETL pipelines.",
+                    "points": "1"
+                },
+                {
+                    "id": 49,
+                    "question": "A data engineering team is building a new analytics solution in Databricks.\n\nSeveral developers work collaboratively in notebooks and frequently run code interactively while developing and testing transformations.\n\nThe development environment requires:\n\n- Custom init scripts to run during compute startup.\n- A proprietary third-party library to be installed on all nodes.\n- Consistent environment configuration before notebook execution begins.\n\nWhich compute option is most appropriate for this workload?",
+                    "options": [
+                        "Job Compute",
+                        "SQL Warehouse",
+                        "Serverless Compute",
+                        "All-purpose Compute"
+                    ],
+                    "answer": "All-purpose Compute",
+                    "explanation": "All-purpose Compute supports collaborative interactive notebook development while allowing engineering teams to configure custom init scripts and install required libraries across the environment.",
+                    "points": "1"
+                },
+                {
+                    "id": 55,
+                    "question": "A data engineering team is onboarding data from external cloud storage into Unity Catalog.\n\nThe security team wants to:\n\n- Define the cloud authentication mechanism in Unity Catalog.\n- Reuse the same authentication object across multiple containers in that storage account.\n\nWhich Unity Catalog object best meets these requirements?",
+                    "options": [
+                        "External Location",
+                        "Storage Credential",
+                        "Unity Catalog Volume",
+                        "External Storage"
+                    ],
+                    "answer": "Storage Credential",
+                    "explanation": "A Storage Credential stores the cloud authentication mechanism used by Unity Catalog to access external cloud storage. Multiple External Locations can reference the same Storage Credential, allowing authentication to be reused across multiple containers and storage paths.",
+                    "points": "1"
+                },
+                {
+                    "id": 101,
+                    "type": "multiple_choice",
+                    "question": "Which two Databricks Lakehouse technologies work together to deliver ACID reliability and unified cross-workspace governance?",
+                    "options": [
+                        "Unity Catalog",
+                        "Delta Lake",
+                        "Hive Metastore XML",
+                        "Legacy DBFS Root"
+                    ],
+                    "answer": [
+                        "Unity Catalog",
+                        "Delta Lake"
+                    ],
+                    "hint": "Look for the transactional storage layer and the centralized governance plane.",
+                    "explanation": "Delta Lake adds ACID transactions, schema enforcement, and time travel on cloud object storage, while Unity Catalog provides centralized cross-workspace access control, auditing, and data lineage.",
+                    "points": "2"
+                },
+                {
+                    "id": 102,
+                    "type": "true_false",
+                    "question": "True or False: In Databricks, Photon is a native vectorized query engine designed to accelerate SQL and DataFrame workloads without changing existing API code.",
+                    "options": [
+                        "True",
+                        "False"
+                    ],
+                    "answer": "True",
+                    "explanation": "Photon is Databricks' native C++ vectorized execution engine that accelerates SQL queries and DataFrame API operations transparently without requiring code rewrites.",
+                    "points": "1"
+                },
+                {
+                    "id": 103,
+                    "type": "fill-in-blank",
+                    "question": "Complete the SQL statement to revert the `sales_delta` table back to version `10`:",
+                    "code": "___ TABLE sales_delta TO ___ AS OF 10;",
+                    "answer": [
+                        "RESTORE",
+                        "VERSION"
+                    ],
+                    "hint": "Use the Delta Lake time travel recovery keywords (`RESTORE ... TO VERSION AS OF`).",
+                    "explanation": "`RESTORE TABLE sales_delta TO VERSION AS OF 10;` creates an atomic transaction rolling the table state back to version 10.",
+                    "points": "2"
+                },
+                {
+                    "id": 104,
+                    "type": "fill_in_blank",
+                    "question": "Which Delta Lake SQL command permanently removes obsolete unreferenced data files older than the retention threshold?",
+                    "answer": "VACUUM",
+                    "explanation": "Running `VACUUM` cleans up unreferenced files older than the configured retention period to reclaim cloud storage space.",
+                    "points": "1"
+                },
+                {
+                    "id": 105,
+                    "type": "drag-fill-blank",
+                    "isDragEnabled": true,
+                    "question": "Drag the SQL keywords into the blanks to create a managed Delta table enabled with liquid clustering:",
+                    "codeTemplate": "CREATE ___ events_silver (event_id STRING, event_ts TIMESTAMP) USING ___ CLUSTER BY (event_ts);",
+                    "options": [
+                        "TABLE",
+                        "DELTA",
+                        "VIEW",
+                        "PARQUET"
+                    ],
+                    "answer": [
+                        "TABLE",
+                        "DELTA"
+                    ],
+                    "hint": "Choose the DDL object keyword first and the Lakehouse transactional table format second.",
+                    "referenceLink": "https://docs.databricks.com/en/delta/clustering.html",
+                    "explanation": "`CREATE TABLE ... USING DELTA CLUSTER BY (...)` defines a managed Delta table that uses liquid clustering for adaptive data layout.",
+                    "points": "2"
+                },
+                {
+                    "id": 106,
+                    "type": "drag-fill-blank",
+                    "isDragEnabled": false,
+                    "question": "Select the Unity Catalog SQL keywords from each dropdown to allow analysts to query the `orders` table:",
+                    "codeTemplate": "___ SELECT ON ___ prod.analytics.orders TO `data_analysts`;",
+                    "options": [
+                        "GRANT",
+                        "TABLE",
+                        "REVOKE",
+                        "VOLUME"
+                    ],
+                    "answer": [
+                        "GRANT",
+                        "TABLE"
+                    ],
+                    "hint": "Use the permission-assignment keyword followed by the securable object keyword.",
+                    "explanation": "`GRANT SELECT ON TABLE prod.analytics.orders TO data_analysts;` grants read access to the specified Unity Catalog table.",
+                    "points": "2"
+                },
+                {
+                    "id": 107,
+                    "type": "coding",
+                    "question": "Predict the exact stdout output produced by this Python lakehouse helper snippet:",
+                    "code": "layers = ['bronze', 'silver', 'gold']\nprint(' -> '.join(layer.upper() for layer in layers))",
+                    "answer": "BRONZE -> SILVER -> GOLD",
+                    "hint": "Each element is uppercased and joined with `' -> '`.",
+                    "explanation": "The generator converts `'bronze'`, `'silver'`, and `'gold'` to uppercase and joins them with `' -> '`, printing `BRONZE -> SILVER -> GOLD`.",
+                    "points": "2"
+                },
+                {
+                    "id": 108,
+                    "type": "code_mcq",
+                    "question": "Review the following Delta Lake maintenance SQL command:\n\n```sql\nOPTIMIZE prod.silver.orders\nZORDER BY (customer_id);\n```\n\nWhat primary performance benefit does executing this statement provide?",
+                    "options": [
+                        "Compacts small Parquet files and co-locates rows by customer_id to improve data skipping",
+                        "Deletes all historical Delta transaction log JSON commits",
+                        "Converts the managed Unity Catalog table into an unmanaged CSV directory",
+                        "Disables schema enforcement for all future streaming writes"
+                    ],
+                    "answer": "Compacts small Parquet files and co-locates rows by customer_id to improve data skipping",
+                    "explanation": "`OPTIMIZE` compacts many small files into fewer target-sized files, and `ZORDER BY (customer_id)` organizes column statistics across files to accelerate selective filters on `customer_id`.",
+                    "points": "2"
+                },
+                {
+                    "id": 109,
+                    "type": "google-doc-mcq",
+                    "multiSelect": false,
+                    "question": "https://docs.google.com/document/d/17mNIRyvzCMXykRc70Hbm3vSm7Dyrv7We70xtM008w-8/edit?usp=sharing",
+                    "options": [
+                        "A",
+                        "B",
+                        "C",
+                        "D"
+                    ],
+                    "answer": "A",
+                    "referenceLink": "https://docs.google.com/document/d/17mNIRyvzCMXykRc70Hbm3vSm7Dyrv7We70xtM008w-8/edit?usp=sharing",
+                    "explanation": "Refer to the embedded Google Document problem statement and select the corresponding option A.",
+                    "points": "1"
+                },
+                {
+                    "id": 110,
+                    "type": "scenario",
+                    "question": "An enterprise data platform team runs multiple isolated Databricks workspaces across Finance and Marketing departments.\n\nHistorically, each workspace used its own legacy Hive metastore, causing duplicate permission rules and inconsistent data lineage audits during compliance reviews.\n\nWhich architectural change should the platform architect recommend to enforce unified three-level namespace (`catalog.schema.table`) governance across all workspaces?",
+                    "options": [
+                        "Attach all workspaces to a single Unity Catalog metastore in the region",
+                        "Store cluster init scripts inside each notebook repository",
+                        "Disable Photon acceleration on interactive SQL warehouses",
+                        "Replace all Delta tables with unpartitioned Parquet files"
+                    ],
+                    "answer": "Attach all workspaces to a single Unity Catalog metastore in the region",
+                    "hint": "Think of the centralized metadata and governance plane that spans workspaces.",
+                    "explanation": "Attaching workspaces to a shared Unity Catalog metastore enforces consistent `catalog.schema.table` namespaces, fine-grained RBAC, and centralized lineage across departments.",
+                    "points": "2"
+                },
+                {
+                    "id": 111,
+                    "type": "image_based",
+                    "question": "Inspect the medallion lakehouse diagram below. Which stage serves as the raw immutable landing layer before data cleansing and deduplication occur?",
+                    "imageUrl": "/images/questions/delta-architecture.svg",
+                    "options": [
+                        "Bronze Layer",
+                        "Silver Layer",
+                        "Gold Layer",
+                        "Serving Cache"
+                    ],
+                    "answer": "Bronze Layer",
+                    "explanation": "In medallion architecture, the Bronze layer ingests raw source records with minimal modification so pipelines remain replayable and auditable.",
+                    "points": "1"
+                },
+                {
+                    "id": 112,
+                    "type": "passage_based",
+                    "passage": "The Databricks Data Intelligence Platform unifies data warehousing, ETL pipelines, governance, and AI workloads on open cloud object storage. Delta Lake provides transactional guarantees on data files, Unity Catalog handles cross-workspace permissions and lineage, and Photon executes vectorized SQL and DataFrame operations directly in native C++ code for predictable low latency.",
+                    "question": "Based on the passage above, which component executes vectorized operations in native C++ code to lower query latency?",
+                    "options": [
+                        "Photon",
+                        "Hive Metastore",
+                        "Cloud Object Lifecycle Rules",
+                        "Notebook Git Sync"
+                    ],
+                    "answer": "Photon",
+                    "explanation": "As stated in the passage, Photon runs vectorized SQL and DataFrame operations in native C++ code for predictable low latency.",
+                    "points": "1"
+                },
+                {
+                    "id": 113,
+                    "type": "matching",
+                    "question": "Match each Databricks Intelligence Platform component on the left with its primary capability on the right.",
+                    "leftItems": [
+                        {
+                            "id": "l1",
+                            "text": "Delta Lake"
+                        },
+                        {
+                            "id": "l2",
+                            "text": "Unity Catalog"
+                        },
+                        {
+                            "id": "l3",
+                            "text": "Photon"
+                        }
+                    ],
+                    "rightItems": [
+                        {
+                            "id": "r1",
+                            "text": "Centralized cross-workspace access control and lineage"
+                        },
+                        {
+                            "id": "r2",
+                            "text": "ACID transactions, time travel, and schema enforcement"
+                        },
+                        {
+                            "id": "r3",
+                            "text": "Vectorized C++ engine for faster SQL and DataFrame queries"
+                        }
+                    ],
+                    "correctAnswers": [
+                        "l1:r2",
+                        "l2:r1",
+                        "l3:r3"
+                    ],
+                    "explanation": "Delta Lake delivers ACID storage reliability (`r2`), Unity Catalog centralizes governance and lineage (`r1`), and Photon accelerates queries with vectorized C++ execution (`r3`).",
+                    "points": "3"
+                }
+            ]
+        }
+    ]
+}

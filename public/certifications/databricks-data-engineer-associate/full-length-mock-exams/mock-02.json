@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 1,
+  "id": "databricks-mock-02",
+  "courseId": "databricks-data-engineer",
+  "moduleIds": [
+    "databricks-data-engineer-mod-domain-databricks-intelligence-platform",
+    "databricks-data-engineer-mod-domain-databricks-ingestion"
+  ],
+  "slug": "lakehouse-full-mock-exam-02",
+  "title": "Lakehouse Data Engineer - Mock Exam 02 (Governance & Optimization)",
+  "description": "Focused mock examination testing SQL optimization, dynamic views, and Delta Lake recovery.",
+  "type": "mock",
+  "difficulty": "advanced",
+  "durationMinutes": 35,
+  "passingPercentage": 75,
+  "maxAttempts": 2,
+  "isTimed": true,
+  "isFree": false,
+  "requiresEnrollment": true,
+  "shuffleQuestions": true,
+  "shuffleOptions": true,
+  "allowResume": true,
+  "allowReview": true,
+  "feedbackMode": "afterSubmission",
+  "lockAnswerOnInstantFeedback": true,
+  "negativeMarkingEnabled": false,
+  "isRequiredForCompletion": false,
+  "status": "published",
+  "questions": [
+    {
+      "id": "de-m2-q01",
+      "type": "code_mcq",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-intelligence-platform",
+      "topic": "Row-Level Security",
+      "difficulty": "advanced",
+      "question": "Inspect this dynamic view definition:\n\n```sql\nCREATE VIEW gold_regional_sales AS\nSELECT *\nFROM silver_sales\nWHERE is_member('eu_analysts') OR region = 'GLOBAL';\n```\n\nWhat security advantage does this pattern provide?",
+      "options": [
+        { "id": "a", "text": "Restricts row visibility dynamically based on group membership without duplicating tables" },
+        { "id": "b", "text": "Encrypts all Parquet files with a per-user RSA key" },
+        { "id": "c", "text": "Grants full catalog ownership to every analyst" },
+        { "id": "d", "text": "Bypasses query authorization checks" }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "Dynamic views evaluate group membership predicates at query time so one base table serves multiple access tiers safely.",
+      "marks": 2,
+      "negativeMarks": 0,
+      "tags": ["security", "views"]
+    },
+    {
+      "id": "de-m2-q02",
+      "type": "single_choice",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-intelligence-platform",
+      "topic": "Disaster Recovery",
+      "difficulty": "intermediate",
+      "question": "A mistaken `DELETE` statement ran 10 minutes ago on a Delta table. Which command restores the table back to version `42`?",
+      "options": [
+        { "id": "a", "text": "RESTORE TABLE my_table TO VERSION AS OF 42" },
+        { "id": "b", "text": "VACUUM TABLE my_table TO VERSION 42" },
+        { "id": "c", "text": "REPAIR TABLE my_table VERSION 42" },
+        { "id": "d", "text": "TRUNCATE TABLE my_table KEEP 42" }
+      ],
+      "correctAnswers": ["a"],
+      "explanation": "`RESTORE TABLE ... TO VERSION AS OF <n>` creates a new atomic commit reverting the table state back to version 42.",
+      "marks": 2,
+      "negativeMarks": 0,
+      "tags": ["time-travel", "restore"]
+    },
+    {
+      "id": "de-m2-q03",
+      "type": "fill_in_blank",
+      "moduleId": "databricks-data-engineer-mod-domain-databricks-ingestion",
+      "topic": "Idempotent Upserts",
+      "difficulty": "intermediate",
+      "question": "To atomically insert new records and update existing matched keys in a single SQL statement on a Delta table, use the ______ INTO statement.",
+      "correctAnswers": ["merge"],
+      "explanation": "`MERGE INTO` performs atomic upserts (`WHEN MATCHED` / `WHEN NOT MATCHED`) in a single ACID transaction.",
+      "marks": 2,
+      "negativeMarks": 0,
+      "tags": ["merge", "sql"]
+    }
+  ]
+}

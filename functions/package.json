@@ -1,0 +1,20 @@
+{
+  "name": "exam-platform-functions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "lint": "eslint src",
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.2.0",
+    "zod": "^3.24.1"
+  }
+}

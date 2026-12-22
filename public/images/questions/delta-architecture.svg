@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="260" viewBox="0 0 680 260" fill="none">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5" />
+    </marker>
+  </defs>
+  <rect width="680" height="260" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="30" y="70" width="140" height="110" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="100" y="115" text-anchor="middle" fill="#92400E" font-family="sans-serif" font-size="15" font-weight="700">Bronze Layer</text>
+  <text x="100" y="140" text-anchor="middle" fill="#78350F" font-family="sans-serif" font-size="12">Raw Ingestion</text>
+  <path d="M175 125h55" stroke="#4F46E5" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="240" y="70" width="140" height="110" rx="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="310" y="115" text-anchor="middle" fill="#312E81" font-family="sans-serif" font-size="15" font-weight="700">Silver Layer</text>
+  <text x="310" y="140" text-anchor="middle" fill="#3730A3" font-family="sans-serif" font-size="12">Cleaned &amp; Joined</text>
+  <path d="M385 125h55" stroke="#4F46E5" stroke-width="3"/>
+  <rect x="450" y="70" width="190" height="110" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="545" y="115" text-anchor="middle" fill="#14532D" font-family="sans-serif" font-size="15" font-weight="700">Gold Layer</text>
+  <text x="545" y="140" text-anchor="middle" fill="#166534" font-family="sans-serif" font-size="12">Business Aggregates</text>
+  <text x="340" y="36" text-anchor="middle" fill="#0F172A" font-family="sans-serif" font-size="16" font-weight="700">Medallion Architecture Pipeline</text>
+</svg>
