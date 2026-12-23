@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   GraduationCap,
   Menu,
@@ -18,18 +18,31 @@ import { SetupBanner } from './SetupBanner';
 const NAV_LINKS = [
   { to: '/certificates', label: 'Certificates' },
   { to: '/categories', label: 'Categories' },
-  { to: '/practice-tests', label: 'Practice Tests' },
-  { to: '/mock-tests', label: 'Mock Tests' },
+  // { to: '/practice-tests', label: 'Practice Tests' },
+  // { to: '/mock-tests', label: 'Mock Tests' },
   { to: '/pricing', label: 'Pricing' },
-  { to: '/faq', label: 'FAQ' },
+  { to: '/#faq', label: 'FAQ' },
 ];
 
 export function Header() {
   const { user, profile, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const dropdownRef = useRef(null);
+
+  const isNavItemActive = (to, isActive) =>
+    to === '/#faq' ? location.pathname === '/' && location.hash === '#faq' : isActive;
+
+  const handleNavItemClick = (to, closeDrawer = false) => {
+    if (closeDrawer) setDrawerOpen(false);
+    if (to === '/#faq' && location.pathname === '/') {
+      requestAnimationFrame(() => {
+        document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  };
 
   useEffect(() => {
     const handleOutside = (e) => {
@@ -76,9 +89,10 @@ export function Header() {
             <NavLink
               key={item.to}
               to={item.to}
+              onClick={() => handleNavItemClick(item.to)}
               className={({ isActive }) =>
                 `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-ring ${
-                  isActive
+                  isNavItemActive(item.to, isActive)
                     ? 'bg-primary-50 text-primary-700 font-semibold'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`
@@ -182,10 +196,10 @@ export function Header() {
             <NavLink
               key={item.to}
               to={item.to}
-              onClick={() => setDrawerOpen(false)}
+              onClick={() => handleNavItemClick(item.to, true)}
               className={({ isActive }) =>
                 `rounded-lg px-3 py-2.5 text-sm font-medium ${
-                  isActive
+                  isNavItemActive(item.to, isActive)
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-slate-700 hover:bg-slate-100'
                 }`

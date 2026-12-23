@@ -3,8 +3,8 @@ import { GraduationCap } from 'lucide-react';
 
 const FOOTER_LINKS = [
   { to: '/certificates', label: 'Certificates' },
-  { to: '/practice-tests', label: 'Practice Tests' },
-  { to: '/mock-tests', label: 'Mock Tests' },
+  // { to: '/practice-tests', label: 'Practice Tests' },
+  // { to: '/mock-tests', label: 'Mock Tests' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/faq', label: 'FAQ' },
   { to: '/about', label: 'About' },

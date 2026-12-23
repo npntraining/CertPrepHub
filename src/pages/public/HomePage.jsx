@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+
 import {
   ArrowRight,
   Award,
@@ -59,8 +60,34 @@ export function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [previewAnswer, setPreviewAnswer] = useState(null);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaqs, setOpenFaqs] = useState(() => new Set());
   const navigate = useNavigate();
+
+  const toggleFaq = (idx) => {
+    setOpenFaqs((prev) => {
+      const next = new Set(prev);
+      if (next.has(idx)) next.delete(idx);
+      else next.add(idx);
+      return next;
+    });
+  };
+
+  const faqMidpoint = Math.ceil(FAQS.length / 2);
+  const faqColumns = [
+    FAQS.slice(0, faqMidpoint).map((item, i) => ({ item, idx: i })),
+    FAQS.slice(faqMidpoint).map((item, i) => ({ item, idx: i + faqMidpoint })),
+  ];
+
+    const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash !== '#faq') return;
+    const frameId = requestAnimationFrame(() => {
+      document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, [location.hash, location.key]);
+
 
   const { data: categories = [] } = useCategories();
   const { data: courses = [], isLoading: courseLoading } = useCourses();
@@ -148,7 +175,7 @@ export function HomePage() {
               </Link>
               <Link to="/pricing">
                 <Button variant="secondary" size="lg">
-                  View 6M &amp; 1Y Plans
+                  View Payment Plans
                 </Button>
               </Link>
             </div>
@@ -372,143 +399,39 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Practice Tests & Mock Examinations Preview */}
-      <section className="container-page py-12 sm:py-14">
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="text-xl font-bold text-slate-900">Practice Tests</h2>
-                <p className="text-xs text-slate-500">Focused drills by module</p>
-              </div>
-              <Link to="/practice-tests" className="text-sm font-semibold text-primary-600 hover:underline">
-                See all →
-              </Link>
-            </div>
-            <div className="mt-4 space-y-4">
-              {practiceLoading ? (
-                <CardSkeletonGrid count={2} />
-              ) : practiceTests.length === 0 ? (
-                <EmptyState title="No published practice tests" description="Check back soon." />
-              ) : (
-                practiceTests.slice(0, 2).map((test) => <TestCard key={test.id} test={test} />)
-              )}
-            </div>
-          </div>
-
-          <div>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <h2 className="text-xl font-bold text-slate-900">Mock Examinations</h2>
-                <p className="text-xs text-slate-500">Realistic timed simulations</p>
-              </div>
-              <Link to="/mock-tests" className="text-sm font-semibold text-primary-600 hover:underline">
-                See all →
-              </Link>
-            </div>
-            <div className="mt-4 space-y-4">
-              {mockLoading ? (
-                <CardSkeletonGrid count={2} />
-              ) : mockTests.length === 0 ? (
-                <EmptyState title="No published mock tests" description="Check back soon." />
-              ) : (
-                mockTests.slice(0, 2).map((test) => <TestCard key={test.id} test={test} />)
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Students Love CertPrepHub + Pricing CTA */}
-      <section className="container-page py-6">
-        <div className="grid gap-5 md:grid-cols-3">
-          {[
-            {
-              icon: Clock,
-              title: 'Realistic Exam Pacing',
-              desc: 'Timed exam interface with a live countdown, mark-for-review, and question palette.',
-            },
-            {
-              icon: CheckCircle2,
-              title: 'Clear Answer Explanations',
-              desc: 'Understand the reasoning behind every right and wrong choice after you submit.',
-            },
-            {
-              icon: Target,
-              title: 'Weak-Topic Radar & Reviews',
-              desc: 'Monitor your module accuracy, focus on weak domains, and review every explanation.',
-            },
-          ].map((item) => {
-            const Icon = item.icon;
-            return (
-              <Card key={item.title} interactive>
-                <span className="inline-flex rounded-xl bg-primary-50 p-2.5 text-primary-600 ring-1 ring-inset ring-primary-100">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-slate-900">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{item.desc}</p>
-              </Card>
-            );
-          })}
-        </div>
-
-        <Card className="mt-8 flex flex-col items-start justify-between gap-6 border-primary-200 bg-primary-50/70 sm:flex-row sm:items-center">
-          <div className="space-y-1.5">
-            <Badge tone="primary">
-              <Award className="h-3 w-3" />
-              Starting from {formatInr(lowestSixMonthPrice)} for 6 Months
-            </Badge>
-            <h3 className="text-xl font-bold text-slate-900 sm:text-2xl">
-              Ready to Unlock Your Certification Practice Bank?
-            </h3>
-            <p className="text-sm text-slate-600">
-              Choose a 6-Month or 1-Year pass per certificate and start practicing in under two minutes.
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <Link to="/pricing">
-              <Button size="lg">
-                Compare Plans
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link to="/certificates">
-              <Button variant="secondary" size="lg">
-                Browse Certificates
-              </Button>
-            </Link>
-          </div>
-        </Card>
-      </section>
-
       {/* Compact Student FAQ */}
-      <section className="container-page max-w-3xl pt-10">
+      <section id="faq" className="container-page scroll-mt-20 pt-10">
         <h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
-        <div className="mt-5 space-y-3">
-          {FAQS.map((item, idx) => {
-            const isOpen = openFaq === idx;
-            return (
-              <Card key={item.q} padding="p-0" className="overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-ring sm:text-base"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''
-                      }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="border-t border-slate-100 px-5 py-3.5 text-sm leading-relaxed text-slate-600">
-                    {item.a}
-                  </div>
-                )}
-              </Card>
-            );
-          })}
+        <div className="mt-5 grid gap-4 md:grid-cols-2 md:items-start">
+          {faqColumns.map((column, colIdx) => (
+            <div key={colIdx} className="space-y-3">
+              {column.map(({ item, idx }) => {
+                const isOpen = openFaqs.has(idx);
+                return (
+                  <Card key={item.q} padding="p-0" className="overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => toggleFaq(idx)}
+                      aria-expanded={isOpen}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-slate-900 hover:bg-slate-50 focus-ring sm:text-base"
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-slate-400 transition-transform ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="border-t border-slate-100 px-5 py-3.5 text-sm leading-relaxed text-slate-600">
+                        {item.a}
+                      </div>
+                    )}
+                  </Card>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </section>
     </div>
