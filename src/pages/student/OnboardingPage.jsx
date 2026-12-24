@@ -129,11 +129,11 @@ export function OnboardingPage() {
             />
             <label htmlFor="accept-terms" className="text-xs text-slate-700">
               I agree to the{' '}
-              <Link to="/terms-and-conditions" className="text-primary-600 underline">
+              <Link to="/legal#terms" className="text-primary-600 underline">
                 Terms & Conditions
               </Link>{' '}
               and{' '}
-              <Link to="/privacy-policy" className="text-primary-600 underline">
+              <Link to="/legal#privacy" className="text-primary-600 underline">
                 Privacy Policy
               </Link>
               .

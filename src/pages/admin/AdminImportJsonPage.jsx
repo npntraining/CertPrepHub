@@ -66,7 +66,7 @@ export function AdminImportJsonPage() {
       setRawJson(JSON.stringify(output, null, 2));
       setValidationResult(null);
       notifySuccess(
-        `Converted ${converted.length} test${converted.length > 1 ? 's' : ''} to CertPrepHub JSON`
+        `Converted ${converted.length} test${converted.length > 1 ? 's' : ''} to CertiPro JSON`
       );
     } catch (err) {
       notifyError('Conversion failed', err?.message);
@@ -155,7 +155,7 @@ export function AdminImportJsonPage() {
           rows={14}
           value={rawJson}
           onChange={(e) => setRawJson(e.target.value)}
-          placeholder='Paste test JSON here (CertPrepHub canonical OR V2 quiz format)...'
+          placeholder='Paste test JSON here (CertiPro canonical OR V2 quiz format)...'
           className="w-full rounded-xl border border-slate-300 bg-slate-50 p-3.5 font-mono text-xs text-slate-900 focus-ring"
         />
 

@@ -114,8 +114,8 @@ export async function validateContentJsonHandler(db, authContext, rawData) {
   };
   const platformSettings = rawData.platformSettings || (settingsSnap.exists ? settingsSnap.data() : {
     schemaVersion: 1,
-    platformName: 'CertPrepHub',
-    supportEmail: 'support@certprephub.com',
+    platformName: 'CertiPro',
+    supportEmail: 'abhilashbadiger0000@gmail.com',
     defaultPassingPercentage: 70,
   });
 

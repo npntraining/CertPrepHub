@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
-  GraduationCap,
   Menu,
   User,
   LogOut,
@@ -21,6 +20,7 @@ const NAV_LINKS = [
   // { to: '/practice-tests', label: 'Practice Tests' },
   // { to: '/mock-tests', label: 'Mock Tests' },
   { to: '/pricing', label: 'Pricing' },
+  { to: '/about', label: 'About' },
   { to: '/#faq', label: 'FAQ' },
 ];
 
@@ -74,13 +74,11 @@ export function Header() {
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link to="/" className="flex items-center gap-2.5 rounded-lg focus-ring">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-600 text-white shadow-sm">
-              <GraduationCap className="h-5 w-5" />
-            </span>
-            <span className="truncate font-display text-lg font-extrabold tracking-tight text-slate-900">
-              CertPrepHub
-            </span>
+          <Link
+            to="/"
+            className="brand-wordmark truncate rounded-lg no-underline focus-ring"
+          >
+            CertiPro
           </Link>
         </div>
 

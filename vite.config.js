@@ -35,10 +35,13 @@ function syncCertificationsCatalogPlugin() {
 
 function razorpayDevApiPlugin(mode) {
   const ROUTES = {
+    '/api/contact': path.resolve(__dirname, 'api/contact.js'),
     '/api/razorpay/create-order': path.resolve(__dirname, 'api/razorpay/create-order.js'),
     '/api/razorpay/verify-payment': path.resolve(__dirname, 'api/razorpay/verify-payment.js'),
   };
   const SERVER_ENV_KEYS = new Set([
+    'GMAIL_USER',
+    'GMAIL_APP_PASSWORD',
     'RAZORPAY_KEY_ID',
     'RAZORPAY_KEY_SECRET',
     'FIREBASE_SERVICE_ACCOUNT_JSON',

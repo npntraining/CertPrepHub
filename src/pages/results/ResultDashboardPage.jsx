@@ -103,7 +103,7 @@ export function ResultDashboardPage() {
 
   const handleDownloadReport = () => {
     const lines = [
-      `CertPrepHub Result Report`,
+      `CertiPro Result Report`,
       `Examination: ${result.testTitle}`,
       `Status: ${result.passed ? 'PASSED' : 'NOT PASSED'}`,
       `Score: ${result.obtainedMarks} / ${result.maxMarks} (${result.percentage}%)`,

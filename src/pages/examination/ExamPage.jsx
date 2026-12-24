@@ -176,7 +176,7 @@ export function ExamPage() {
 
     let channel;
     if (typeof BroadcastChannel !== 'undefined') {
-      channel = new BroadcastChannel(`certprephub_attempt_${attemptId}`);
+      channel = new BroadcastChannel(`certipro_attempt_${attemptId}`);
       channel.postMessage({ type: 'TAB_OPEN' });
       channel.onmessage = (event) => {
         if (event.data?.type === 'TAB_OPEN') {

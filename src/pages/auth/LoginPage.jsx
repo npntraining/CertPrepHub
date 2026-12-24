@@ -233,10 +233,10 @@ export function LoginPage() {
               </span>
               <h1 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900 lg:mt-0">
                 {mode === 'signup'
-                  ? 'Create your CertPrepHub Account'
+                  ? 'Create your CertiPro Account'
                   : mode === 'reset'
                   ? 'Reset your Password'
-                  : 'Sign in to CertPrepHub'}
+                  : 'Sign in to CertiPro'}
               </h1>
               <p className="mt-1.5 text-sm text-slate-600">
                 {mode === 'reset'
@@ -390,11 +390,11 @@ export function LoginPage() {
                 />
                 <label htmlFor="signup-accept-terms" className="text-xs text-slate-700">
                   I agree to the{' '}
-                  <Link to="/terms-and-conditions" className="text-primary-600 underline">
+                  <Link to="/legal#terms" className="text-primary-600 underline">
                     Terms & Conditions
                   </Link>{' '}
                   and{' '}
-                  <Link to="/privacy-policy" className="text-primary-600 underline">
+                  <Link to="/legal#privacy" className="text-primary-600 underline">
                     Privacy Policy
                   </Link>
                   .

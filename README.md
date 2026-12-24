@@ -1,4 +1,4 @@
-# CertPrepHub — Production-Ready Online Test & Examination Platform
+# CertiPro — Production-Ready Online Test & Examination Platform
 
 A full-stack, JSON-driven online certification practice and examination platform built with **React**, **Vite**, **Tailwind CSS**, and **Firebase** (Authentication, Cloud Firestore, Cloud Functions v2, Security Rules, App Check, and Hosting).
 

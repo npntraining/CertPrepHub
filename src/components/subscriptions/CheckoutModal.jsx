@@ -54,7 +54,7 @@ export function CheckoutModal({
             key: order.keyId,
             amount: order.amountSubunits,
             currency: order.currency,
-            name: 'CertPrepHub',
+            name: 'CertiPro',
             description: `${course.title} — ${order.planLabel}`,
             order_id: order.orderId,
             prefill: order.prefill || {},

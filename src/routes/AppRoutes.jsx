@@ -20,9 +20,7 @@ const PricingPage = lazy(() => import('@/pages/public/PricingPage').then((m) => 
 const TestDetailsPage = lazy(() => import('@/pages/public/TestDetailsPage').then((m) => ({ default: m.TestDetailsPage })));
 const AboutPage = lazy(() => import('@/pages/public/StaticPages').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('@/pages/public/StaticPages').then((m) => ({ default: m.ContactPage })));
-const FaqPage = lazy(() => import('@/pages/public/StaticPages').then((m) => ({ default: m.FaqPage })));
-const PrivacyPolicyPage = lazy(() => import('@/pages/public/StaticPages').then((m) => ({ default: m.PrivacyPolicyPage })));
-const TermsPage = lazy(() => import('@/pages/public/StaticPages').then((m) => ({ default: m.TermsPage })));
+const LegalPage = lazy(() => import('@/pages/public/StaticPages').then((m) => ({ default: m.LegalPage })));
 
 // Auth & Errors
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage').then((m) => ({ default: m.LoginPage })));
@@ -100,9 +98,10 @@ export function AppRoutes() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/faq" element={<FaqPage />} />
-          <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-          <Route path="/terms-and-conditions" element={<TermsPage />} />
+          <Route path="/faq" element={<Navigate to="/#faq" replace />} />
+          <Route path="/legal" element={<LegalPage />} />
+          <Route path="/privacy-policy" element={<Navigate to="/legal#privacy" replace />} />
+          <Route path="/terms-and-conditions" element={<Navigate to="/legal#terms" replace />} />
           <Route path="/unauthorized" element={<UnauthorizedPage />} />
         </Route>
 

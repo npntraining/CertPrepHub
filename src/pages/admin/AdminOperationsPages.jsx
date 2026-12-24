@@ -639,8 +639,8 @@ export function AdminReportsPage() {
 export function AdminSettingsPage() {
   const [form, setForm] = useState({
     schemaVersion: 1,
-    platformName: 'CertPrepHub',
-    supportEmail: 'support@certprephub.com',
+    platformName: 'CertiPro',
+    supportEmail: 'abhilashbadiger0000@gmail.com',
     defaultPassingPercentage: 70,
     autosaveDebounceMs: 1500,
     maxActiveAttemptsPerUser: 3,
